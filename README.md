@@ -18,16 +18,71 @@ The screenshots below use example data.
 
 ![Folio module library with preview images](docs/screenshots/modules.png)
 
-## Install
+## Install with Docker Compose
 
-Copy the project to its own directory on the Docker host. Use Python 3.11+ for the setup helper and Docker Compose v2 for the runtime.
+Download the [Compose file](compose.quickstart.yaml) to a new directory, then run:
 
 ```sh
-python3 setup.py
-docker compose up -d --build --wait
+docker compose -f compose.quickstart.yaml up -d --build
+docker compose -f compose.quickstart.yaml exec folio python -m folio.bootstrap --show-password
 ```
 
-The helper creates a private .env with a random password and encryption key. Read the password locally. The default address is http://127.0.0.1:2310. For a LAN installation, set FOLIO_HOST to your server's LAN address and FOLIO_URL to the address and port your display can reach before starting Compose. Keep the service on a trusted network and use HTTPS for sensitive traffic.
+The file can also be copied into a Compose editor:
+
+```yaml
+services:
+  folio:
+    build: https://github.com/John-2050/folio.git#main
+    image: folio:quickstart
+    restart: unless-stopped
+    ports:
+      - "2310:8080"
+    environment:
+      FOLIO_URL: http://127.0.0.1:2310
+    volumes:
+      - folio_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  folio_data:
+```
+
+Open `http://localhost:2310` and sign in as `admin` with the password shown by the second command. Docker builds Folio from this repository; no Python installation is needed on the host.
+
+To use a physical display, edit `FOLIO_URL` in the Compose file to the address the display can reach, such as `http://your-server-ip:2310`, then run the first command again. The initial password and encryption key are generated on your server and stored in the `folio_data` Docker volume alongside the database. Back up that volume and keep it private; removing it deletes your configuration and data. If you change the admin password later, the command above still shows the original password. Use the reset instructions below if you forget the new one.
+
+Folio listens on the host's network interfaces. Use it on a trusted network and use HTTPS for sensitive traffic. For a setup with explicit credentials or a loopback-only binding, use the repository's [advanced Compose file](compose.yaml) and `python3 setup.py` as described in the [operations guide](OPERATIONS.md).
+
+## Other ways to run Folio
+
+### Docker without Compose
+
+Clone this repository, then run the following from its directory:
+
+```sh
+docker build -t folio:local .
+docker run -d --name folio --restart unless-stopped -p 2310:8080 -e FOLIO_URL=http://127.0.0.1:2310 -v folio_data:/data folio:local
+docker exec folio python -m folio.bootstrap --show-password
+```
+
+Set `FOLIO_URL` to your server's reachable address before creating the container if you are connecting a physical display. Open `http://localhost:2310` and sign in as `admin`.
+
+### Python
+
+With Python 3.12 or 3.13 installed, clone the repository and run:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+python -m folio.bootstrap
+```
+
+Open `http://127.0.0.1:8080`. In a second terminal with the same virtual environment activated, run `python -m folio.bootstrap --show-password` to obtain the initial admin password. On Windows, activate the environment with `.venv\Scripts\Activate.ps1` instead. Local credentials and the database are stored in `data/` by default. To connect a physical display, set `FOLIO_BIND` and `FOLIO_URL` to suitable values for your network before starting Folio.
 
 ## Home and access
 

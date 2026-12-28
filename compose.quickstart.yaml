@@ -1,0 +1,20 @@
+services:
+  folio:
+    build: https://github.com/John-2050/folio.git#main
+    image: folio:quickstart
+    restart: unless-stopped
+    ports:
+      - "2310:8080"
+    environment:
+      # Set this to the address your e-paper display can reach.
+      FOLIO_URL: http://127.0.0.1:2310
+    volumes:
+      - folio_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+
+volumes:
+  folio_data:

@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir -r requirements.txt && mkdir /data && chown 10001
 COPY folio ./folio
 USER 10001:10001
 EXPOSE 8080
-CMD ["python","-m","folio.app"]
+CMD ["python","-m","folio.bootstrap"]
