@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "id": "example.calendar",
+  "name": "My calendar",
+  "author": "Folio",
+  "version": "1.0.0",
+  "license": "MIT",
+  "compatibility": "self-hosted",
+  "renderer": "calendar",
+  "sources": ["ics", "json", "http", "webhook", "connector"],
+  "fields": {"events": "events"},
+  "sizes": [{"width": 800, "height": 480}]
+}

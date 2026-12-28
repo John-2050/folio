@@ -1,0 +1,29 @@
+services:
+  folio:
+    build: .
+    image: folio:local
+    restart: unless-stopped
+    ports:
+      - "${FOLIO_HOST:-127.0.0.1}:${FOLIO_PORT:-2310}:8080"
+    environment:
+      FOLIO_KEY: ${FOLIO_KEY:?Generate a Fernet key}
+      FOLIO_PASSWORD: ${FOLIO_PASSWORD:?Set an administrator password}
+      FOLIO_URL: ${FOLIO_URL:?Set the device base URL}
+      FOLIO_ALLOW_HOSTS: ${FOLIO_ALLOW_HOSTS:-}
+      FOLIO_UPDATE_DIR: /control
+    volumes:
+      - data:/data
+      - ./control:/control
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+volumes:
+  data:

@@ -1,0 +1,6 @@
+**
+!folio/
+!folio/**
+!requirements.txt
+!Dockerfile
+**/__pycache__

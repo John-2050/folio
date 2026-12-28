@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch for a Folio update request
+After=docker.service
+
+[Path]
+PathExists=/srv/folio/control/request.json
+Unit=folio-update.service
+
+[Install]
+WantedBy=multi-user.target

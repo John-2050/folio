@@ -1,0 +1,14 @@
+[Unit]
+Description=Build and health-check a Folio GitHub release
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/folio
+ExecStart=/usr/bin/python3 /srv/folio/deploy/update.py
+TimeoutStartSec=900
+UMask=0077
+PrivateTmp=true
+ProtectHome=true
+NoNewPrivileges=true

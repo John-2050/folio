@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Connect Folio","description":"Enter the Folio URL and a connection key generated in AI Assistant.","data":{"url":"Folio URL","token":"Connection key"}}},"error":{"cannot_connect":"Could not connect. Check the URL and key."},"abort":{"already_configured":"This server is already configured."}}}
