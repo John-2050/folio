@@ -11,6 +11,10 @@ from . import DOMAIN
 class FolioFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
+    async def async_step_zeroconf(self, discovery_info):
+        self.discovered_url = f"http://{discovery_info.host}:{discovery_info.port}"
+        return await self.async_step_user()
+
     async def async_step_user(self, user_input=None):
         errors = {}
         if user_input:
@@ -32,6 +36,11 @@ class FolioFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
         return self.async_show_form(
             step_id="user",
-            data_schema=vol.Schema({vol.Required("url"): str, vol.Required("token"): str}),
+            data_schema=vol.Schema(
+                {
+                    vol.Required("url", default=getattr(self, "discovered_url", "")): str,
+                    vol.Required("token"): str,
+                }
+            ),
             errors=errors,
         )
