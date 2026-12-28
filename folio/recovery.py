@@ -52,8 +52,12 @@ def redeem(store, code, password):
 
 
 if __name__ == "__main__":
+    from .bootstrap import credentials
+
     parser = argparse.ArgumentParser()
     parser.add_argument("username")
     args = parser.parse_args()
-    store = Store(Path(os.getenv("FOLIO_DATA", "data")) / "folio.db", os.environ["FOLIO_KEY"])
+    directory = os.getenv("FOLIO_DATA", "data")
+    key = os.getenv("FOLIO_KEY") or credentials(directory)["key"]
+    store = Store(Path(directory) / "folio.db", key)
     print("Single-use recovery code (15 minutes):", issue(store, args.username))

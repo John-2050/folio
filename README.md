@@ -92,7 +92,7 @@ Sign in with Manual credentials as admin. Use Admin → Add user to create addit
 
 ### Login and recovery
 
-Set a browser-local welcome photo under **Account**. For a lost local password, run `docker compose exec folio python -m folio.recovery admin` from the Compose directory. Substitute the editor username for an editor. Enter the one-time code under **Reset login** within 15 minutes. Resetting the administrator password stores an encrypted password hash in the database and overrides the initial environment password.
+Set a browser-local welcome photo under **Account**. For a lost local password, run `docker compose -f compose.quickstart.yaml exec folio python -m folio.recovery admin` from the Compose directory. With the advanced Compose file, use `docker compose exec folio python -m folio.recovery admin` instead. With Docker alone, use `docker exec folio python -m folio.recovery admin`; with Python, run `python -m folio.recovery admin` using the same environment as the server. Substitute another username to recover that account. Enter the one-time code under **Reset login** within 15 minutes. Resetting the administrator password stores an encrypted password hash in the database and overrides the initial password.
 
 ### Authentik
 

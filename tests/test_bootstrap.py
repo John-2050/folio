@@ -1,9 +1,13 @@
 import json
+import os
+import subprocess
+import sys
 
 import pytest
 from cryptography.fernet import Fernet
 
 from folio.bootstrap import credentials
+from folio.storage import Store
 
 
 def test_generates_and_reuses_local_credentials(tmp_path, monkeypatch):
@@ -34,3 +38,19 @@ def test_respects_explicit_credentials(tmp_path, monkeypatch):
     monkeypatch.delenv("FOLIO_PASSWORD")
     with pytest.raises(RuntimeError, match="both"):
         credentials(tmp_path)
+
+
+def test_recovery_uses_generated_credentials(tmp_path, monkeypatch):
+    monkeypatch.delenv("FOLIO_KEY", raising=False)
+    monkeypatch.delenv("FOLIO_PASSWORD", raising=False)
+    generated = credentials(tmp_path)
+    Store(tmp_path / "folio.db", generated["key"])
+    env = {**os.environ, "FOLIO_DATA": str(tmp_path)}
+    result = subprocess.run(
+        [sys.executable, "-m", "folio.recovery", "admin"],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert result.stdout.startswith("Single-use recovery code")
