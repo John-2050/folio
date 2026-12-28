@@ -2,6 +2,22 @@
 
 Folio is a self-hosted e-paper layout editor and TRMNL BYOS server. It generates exact-size PNGs with bundled fonts. The default canvas is 800 × 480. The [architecture](ARCHITECTURE.md), [extension SDK](SDK.md) and [operations guide](OPERATIONS.md) describe the implementation and its limits.
 
+## Screenshots
+
+The screenshots below use example data.
+
+**Home** — see the current screen, playlist and display status.
+
+![Folio home showing an example calendar and display status](docs/screenshots/home.png)
+
+**Designer** — arrange modules and preview the result at display resolution.
+
+![Folio designer with an example token usage module](docs/screenshots/designer.png)
+
+**Modules** — browse and configure modules for your screens.
+
+![Folio module library with preview images](docs/screenshots/modules.png)
+
 ## Install
 
 Copy the project to its own directory on the Docker host. Use Python 3.11+ for the setup helper and Docker Compose v2 for the runtime.
